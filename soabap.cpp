@@ -1,6 +1,7 @@
 #include <iostream>
 #include <map>
 #include <filesystem>
+#include "FileTypes.h"
 
 int main(int argc, char* argv[])
 {
@@ -11,31 +12,6 @@ int main(int argc, char* argv[])
     * Source: https://docs.abapgit.org/development-guide/serializers/file-formats.html#codepage-eol-eof-indentation
     * maybe important for later
     */
-
-    // Supported file types. When adding a new type, add a corresponding
-    // entry in the extensionToType-map.
-    enum class FileTypes 
-    {
-        report,
-        abap_class,
-        func_module,
-        func_pool,
-        interface,
-        generic_source // has no restrictions (such as how classes can only be written in .clas-files)
-    };
-
-    // https://github.com/SAP/abap-file-formats/tree/main/file-formats
-    // Not all types are supported. There is also no gurantee that these extensions
-    // are 100% the same as repo-objects or abapgit-files. 
-    std::map<std::string, FileTypes> extensionToType =
-    {
-        {".prog.abap", FileTypes::report},
-        {".clas.abap", FileTypes::abap_class},
-        {".intf.abap", FileTypes::interface},
-        {".fugr.abap", FileTypes::func_pool},
-        {".func.abap", FileTypes::func_module},
-        {".gsrc_abap", FileTypes::generic_source}
-    };
     
     // leave when no file-argument is given
     if (argc < 2)
