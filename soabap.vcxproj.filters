@@ -18,6 +18,12 @@
     <ClCompile Include="soabap.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="VM.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Tokenizer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Tokenizer.h">
@@ -26,5 +32,19 @@
     <ClInclude Include="FileTypes.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="TokenTypes.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="VM.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PrimitiveTypes.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="TestSource.gsrc.abap">
+      <Filter>Resource Files</Filter>
+    </None>
   </ItemGroup>
 </Project>

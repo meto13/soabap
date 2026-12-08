@@ -176,10 +176,18 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="soabap.cpp" />
+    <ClCompile Include="Tokenizer.cpp" />
+    <ClCompile Include="VM.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="FileTypes.h" />
+    <ClInclude Include="PrimitiveTypes.h" />
     <ClInclude Include="Tokenizer.h" />
+    <ClInclude Include="TokenTypes.h" />
+    <ClInclude Include="VM.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="TestSource.gsrc.abap" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

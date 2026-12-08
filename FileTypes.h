@@ -4,8 +4,7 @@
 
 // Supported file types. When adding a new type, add a corresponding
 // entry in the extensionToType-map.
-enum class FileTypes
-{
+enum class FileTypes {
     report,
     abap_class,
     func_module,
@@ -17,8 +16,7 @@ enum class FileTypes
 // https://github.com/SAP/abap-file-formats/tree/main/file-formats
 // Not all types are supported. There is also no gurantee that these extensions
 // are 100% the same as repo-objects or abapgit-files. 
-const std::map<std::string, FileTypes> extensionToType =
-{
+const std::map<std::string, FileTypes> extensionToType = {
     {".prog.abap", FileTypes::report},
     {".clas.abap", FileTypes::abap_class},
     {".intf.abap", FileTypes::interface},
