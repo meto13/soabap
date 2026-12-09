@@ -31,12 +31,12 @@ public:
 	void scan();
 
 	Tokenizer() = delete;
-	Tokenizer(std::string& source);
+	Tokenizer(std::string_view source);
 
 	void outputTokens();
 
 private:
-	std::string& source;
+	std::string_view source;
 	int line = 1;
 	int current = 0; // current index
 	int start = 0; // when a token is scanned then this is the first index of the currently scanned token

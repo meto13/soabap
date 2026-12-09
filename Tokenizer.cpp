@@ -40,7 +40,7 @@ void Tokenizer::scan() {
 	
 }
 
-Tokenizer::Tokenizer(std::string& source)
+Tokenizer::Tokenizer(std::string_view source)
 	:source{ source },
 	line{ 1 },
 	current{ 0 },
