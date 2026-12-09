@@ -1,58 +1,87 @@
 #include "Tokenizer.h"
 #include <fstream>
 #include <iostream>
-#define MakeToken(x) x, this->line, this-> line, this->start, this->current 
+#include "Helper.h"
+#define MAKE_TOKEN(x) x, this->readerCurrentLine, this->readerCurrentLine, this->lexemeStartPos, this->readerCurrentPos 
 
 void Tokenizer::scan() {
 
 	char currentChar;
-	while ((currentChar = consumeCurrent()) != '\0') {
+	while ((currentChar = this->peekCurrent()) != '\0') {
 
 		// Do nothing if we have a comment
-		if ((currentOnLine == 0 && currentChar == '*') || currentChar == '"') {
-			break;
+		if ((readerPosOnLine == 0 && currentChar == '*') || currentChar == '"' || currentChar == '\n') {
+			this->advance();
+			continue;
 		}
 
 		switch (currentChar) {
 			case '.': {
-				Token t{ MakeToken(TokenType::period) };
+				Token t{ MAKE_TOKEN(TokenType::period) };
 				this->addToken(t);
 				break;
 			}
 			case '(': {
-				Token t{ MakeToken(TokenType::open_r_para) };
+				Token t{ MAKE_TOKEN(TokenType::open_r_para) };
 				this->addToken(t);
 				break;
 			}
 			case ')': {
-				Token t{ MakeToken(TokenType::closed_r_para) };
+				Token t{ MAKE_TOKEN(TokenType::closed_r_para) };
 				this->addToken(t);
 				break;
 			}
 			case '=': {
-				Token t{ MakeToken(TokenType::equal_sign) };
+				Token t{ MAKE_TOKEN(TokenType::equal_sign) };
+				this->addToken(t);
+				break;
+			}
+			case '*': {
+				Token t{ MAKE_TOKEN(TokenType::mMULTIPLICATION) };
 				this->addToken(t);
 				break;
 			}
 		}
-
+		this->advance();
 	}
 	
 }
 
-Tokenizer::Tokenizer(std::string_view source)
+Tokenizer::Tokenizer(std::string& source)
 	:source{ source },
-	line{ 1 },
-	current{ 0 },
-	start{ 0 },
-	currentOnLine{ 0 }
+	readerCurrentLine{ 0 },
+	readerCurrentPos{ 0 }, 
+	lexemeStartPos{ 0 },
+	readerPosOnLine{ 0 }
 {
 }
 
 void Tokenizer::outputTokens()
 {
-	for (auto t : this->tokens) {
-		std::cout << "Token: " << "test" << std::endl;
+	std::string output;
+	std::cout << "TOKENS: " << std::endl;
+	for (const Token& t : this->tokens) {
+		switch (t.type) {
+			case TokenType::period:
+				output = ".";
+				break;
+			case TokenType::comment_star:
+				output = "*-Comment";
+				break;
+			case TokenType::comment_quote:
+				output = "\"-Comment";
+				break;
+			case TokenType::open_r_para:
+				output = "(";
+				break;
+			case TokenType::closed_r_para:
+				output = ")";
+				break;
+			default:
+				output = "UNKNOWN TOKEN";
+				break;
+		}
+		std::cout << output << std::endl;
 	}
 }
 
@@ -60,34 +89,32 @@ void Tokenizer::addToken(Token tok) {
 	this->tokens.push_back(tok);
 }
 
-char Tokenizer::consumeCurrent() {
-	char cur = this->source[current];
-	this->increaseCurrent();
-	return cur;
+char Tokenizer::peekCurrent()
+{
+	// For some reason this is necessary if source is a std::string_view.
+	// Should it not be possible to access the last index of a string_view? why would it break??
+	//	if (this->readerCurrentPos >= this->source.length()) {
+	//		return '\0';
+	//	}
+	char c = this->source[this->readerCurrentPos];
+	return c;
 }
 
-char Tokenizer::peekNext() {
-	char c;
-	if (source[current++] == '\n') {
-		c = source[current + 2];
-	}
+void Tokenizer::advance()
+{
+	this->readerCurrentPos++;
+	this->readerPosOnLine++;
 
-	return source[current++];
-}
-
-
-void Tokenizer::increaseLine() {
-	this->line++;
-}
-
-void Tokenizer::increaseCurrent() {
-	this->current++;
-	if (source[current] == '\n') 
+	// If character after increase is new-line, then increase line and reset currentOnLine
+	if (this->peekCurrent() == '\n')
 	{
-		this->increaseLine();
-		this->currentOnLine = 0;
+		this->readerCurrentPos++;
+		this->readerPosOnLine = 0;
+
+		this->readerCurrentLine++;
 	}
 }
+
 
 Token makeToken(TokenType type, std::string value, int startLine, int endLine, int startPos, int endPos) {
 	return Token(type);

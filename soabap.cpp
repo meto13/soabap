@@ -52,7 +52,7 @@ int main(int argc, char* argv[]) {
     std::stringstream buffer;
     buffer << fileStream.rdbuf();
     fileContents = buffer.str();
-
+    
     Tokenizer tokenizer(fileContents);
 
     tokenizer.scan();

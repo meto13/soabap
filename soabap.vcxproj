@@ -181,6 +181,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="FileTypes.h" />
+    <ClInclude Include="Helper.h" />
     <ClInclude Include="PrimitiveTypes.h" />
     <ClInclude Include="Tokenizer.h" />
     <ClInclude Include="TokenTypes.h" />

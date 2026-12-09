@@ -31,30 +31,46 @@ public:
 	void scan();
 
 	Tokenizer() = delete;
-	Tokenizer(std::string_view source);
+	Tokenizer(std::string& source);
 
 	void outputTokens();
 
 private:
-	std::string_view source;
-	int line = 1;
-	int current = 0; // current index
-	int start = 0; // when a token is scanned then this is the first index of the currently scanned token
-	int currentOnLine = 0; // the current index, respecting linebreaks
+	/* 
+		if source is changed to a std::string_view, 
+		then peekCurrent breaks. 
+		check the comment in the method 
+	*/
+	std::string& source; // the source
+	int readerCurrentLine; // readers line-position
+	int readerCurrentPos; // reader position (index of source)
+	int lexemeStartPos; // the position of the start of the current scanned lexeme
+	int readerPosOnLine; // readers position in relation to the current line
 
 	std::vector<Token> tokens;
 
+	/// <summary>
+	/// Adds a token to the array of tokens.
+	/// </summary>
+	/// <param name="tok">The token to add.</param>
 	void addToken(Token tok);
-	char consumeCurrent();
+
+	/// <summary>
+	/// 
+	/// </summary>
+	/// <returns>the character the reader would be looking at, if <see cref="advance"/> had
+	/// been called prior.</returns>
 	char peekNext();
 
 	/// <summary>
-	/// Increases by line index by one. Resets currentOnLine to 0.
 	/// </summary>
-	void increaseLine();
+	/// <returns>the character the reader is currently looking at.</returns>
+	char peekCurrent();
+
 	/// <summary>
-	/// Increase the current index by one. If that results in the index to point
-	/// to a new-line (\n), then increaseLine() is called.
+	/// Advance the readers position by one character. If the next character is a new line, increase 
+	/// the line by one and reset postion on line.
 	/// </summary>
-	void increaseCurrent();
+	void advance();
+
 };
