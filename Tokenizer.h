@@ -23,9 +23,6 @@ struct PrimitiveValueToken : public ValueToken {
 	PrimitiveType primitiveType;
 };
 
-Token makeToken(TokenType type, std::string value, int startLine, int endLine, int startPos, int endPos);
-PrimitiveValueToken makePrimitiveValueToken(Token t, PrimitiveType primType);
-
 class Tokenizer {
 public:
 	void scan();
@@ -72,5 +69,15 @@ private:
 	/// the line by one and reset postion on line.
 	/// </summary>
 	void advance();
+
+	// ToDo: Maybe put all of these three in one method? 
+
+	void scanBacktickLiteral();
+
+	void scanStringTemplate();
+
+	void scanTextFieldLiteral();
+
+	void scanNumericLiteral();
 
 };

@@ -16,6 +16,7 @@ enum class TokenType {
 	open_c_para, // {
 	closed_c_para, // }
 	member_access, // -
+	whitespace,
 
 	// Math
 	mPLUS,

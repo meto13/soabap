@@ -4,7 +4,8 @@
 #include "Helper.h"
 #define MAKE_TOKEN(x) x, this->readerCurrentLine, this->readerCurrentLine, this->lexemeStartPos, this->readerCurrentPos 
 
-void Tokenizer::scan() {
+void Tokenizer::scan() 
+{
 
 	char currentChar;
 	while ((currentChar = this->peekCurrent()) != '\0') {
@@ -41,6 +42,31 @@ void Tokenizer::scan() {
 				this->addToken(t);
 				break;
 			}
+			case '\s': {
+				Token t{ MAKE_TOKEN(TokenType::whitespace) };
+				this->addToken(t);
+				break;
+			}
+			default: {
+				// might be an identifier or keyword
+				if (isalpha(currentChar)) {
+
+				}
+				// might be a string literal
+				else if (currentChar == '\'') {
+
+				}
+				// might be a template string
+				else if (currentChar == '|') {
+				
+				}
+				// might be a number literal
+				else if (std::isdigit(currentChar)) {
+
+				}
+				break;
+			}
+
 		}
 		this->advance();
 	}
@@ -85,7 +111,8 @@ void Tokenizer::outputTokens()
 	}
 }
 
-void Tokenizer::addToken(Token tok) {
+void Tokenizer::addToken(Token tok) 
+{
 	this->tokens.push_back(tok);
 }
 
@@ -115,11 +142,25 @@ void Tokenizer::advance()
 	}
 }
 
-
-Token makeToken(TokenType type, std::string value, int startLine, int endLine, int startPos, int endPos) {
-	return Token(type);
+void Tokenizer::scanBacktickLiteral() 
+{
+	// Docs: https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abenstring_templates.htm
+	// packed numbers are also scanned like that 
 }
 
-PrimitiveValueToken makePrimitiveValueToken(Token t, PrimitiveType primType) {
-	return PrimitiveValueToken();
+void Tokenizer::scanStringTemplate()
+{
+	// Docs: https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abenstring_templates.htm
 }
+
+void Tokenizer::scanTextFieldLiteral()
+{
+	// Docs: https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abenstring_templates.htm
+}
+
+void Tokenizer::scanNumericLiteral()
+{
+	// Docs: https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abenstring_templates.htm
+
+}
+
