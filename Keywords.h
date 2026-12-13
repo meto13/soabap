@@ -7,5 +7,5 @@ constexpr BiMap<std::string, TokenType> keywordsAndTokenType = { {
 		"DATA", TokenType::kDATA,
 		"CONSTANT", TokenType::kCONSTANT,
 		"WRITE", TokenType::kWRITE,
-		"TYPE", TokenType::kType
+		"TYPE", TokenType::kTYPE
 } };
