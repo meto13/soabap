@@ -1,0 +1,7 @@
+Package: fmt
+Version: 12.1.0
+Depends: vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 0154ca7f95b89502d5b121df208b2142856e5850ca763ebc682abeb5c02960e8
+Description: {fmt} is an open-source formatting library providing a fast and safe alternative to C stdio and C++ iostreams.

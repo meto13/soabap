@@ -1,0 +1,23 @@
+Package: vcpkg-cmake-config
+Version: 2024-05-23
+Architecture: x64-windows
+Multi-Arch: same
+Abi: abfab60d2cd9fdfd2dc20581f63e0b4a6e8254cec1dac8391ac75e78635df9de
+Status: install ok installed
+
+Package: vcpkg-cmake
+Version: 2024-04-23
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 60b0618ce81a0aa74d193a58c5d182998b4f5879d0f8531d4e4ddf9afb78fe2c
+Status: install ok installed
+
+Package: fmt
+Version: 12.1.0
+Depends: vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 0154ca7f95b89502d5b121df208b2142856e5850ca763ebc682abeb5c02960e8
+Description: {fmt} is an open-source formatting library providing a fast and safe alternative to C stdio and C++ iostreams.
+Status: install ok installed
+

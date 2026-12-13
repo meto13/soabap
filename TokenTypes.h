@@ -57,6 +57,7 @@ enum class TokenType {
 	kCALL, 
 	kADD,
 	kWRITE,
+	kTYPE,
 
 	uninitialized_token, // used as a default value
 	eof // end of file

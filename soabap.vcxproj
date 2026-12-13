@@ -175,11 +175,13 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="BiMap.cpp" />
     <ClCompile Include="soabap.cpp" />
     <ClCompile Include="Tokenizer.cpp" />
     <ClCompile Include="VM.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="BiMap.h" />
     <ClInclude Include="Common.h" />
     <ClInclude Include="FileTypes.h" />
     <ClInclude Include="Helper.h" />
