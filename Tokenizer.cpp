@@ -2,6 +2,7 @@
 #include <fstream>
 #include <iostream>
 #include "Helper.h"
+#include "Common.h"
 #define MAKE_TOKEN(x) x, this->readerCurrentLine, this->readerCurrentLine, this->lexemeStartPos, this->readerCurrentPos 
 
 void Tokenizer::scan() 
@@ -10,7 +11,7 @@ void Tokenizer::scan()
 	char currentChar;
 	while ((currentChar = this->peekCurrent()) != '\0') {
 
-		// Do nothing if we have a comment
+		// Do nothing if we have a comment or newline
 		if ((readerPosOnLine == 0 && currentChar == '*') || currentChar == '"' || currentChar == '\n') {
 			this->advance();
 			continue;
@@ -20,41 +21,48 @@ void Tokenizer::scan()
 			case '.': {
 				Token t{ MAKE_TOKEN(TokenType::period) };
 				this->addToken(t);
-				break;
+				this->advance();
+				continue;
 			}
 			case '(': {
 				Token t{ MAKE_TOKEN(TokenType::open_r_para) };
 				this->addToken(t);
-				break;
+				this->advance();
+				continue;
 			}
 			case ')': {
 				Token t{ MAKE_TOKEN(TokenType::closed_r_para) };
 				this->addToken(t);
-				break;
+				this->advance();
+				continue;;
 			}
 			case '=': {
 				Token t{ MAKE_TOKEN(TokenType::equal_sign) };
 				this->addToken(t);
-				break;
+				this->advance();
+				continue;;
 			}
 			case '*': {
 				Token t{ MAKE_TOKEN(TokenType::mMULTIPLICATION) };
 				this->addToken(t);
-				break;
-			}
-			case '\s': {
-				Token t{ MAKE_TOKEN(TokenType::whitespace) };
-				this->addToken(t);
-				break;
+				this->advance();
+				continue;
 			}
 			default: {
-				// might be an identifier or keyword
-				if (isalpha(currentChar)) {
 
+				HandleTokenResult res{ MAKE_TOKEN(TokenType::uninitialized_token), 1};
+
+				if (std::isspace(currentChar)) {
+					Token t{ MAKE_TOKEN(TokenType::whitespace) };
+					res = { t, 1 };
+				}
+				// might be an identifier or keyword
+				else if (isalpha(currentChar)) {
+					res = handleIdentifierOrKeyword();
 				}
 				// might be a string literal
 				else if (currentChar == '\'') {
-
+					
 				}
 				// might be a template string
 				else if (currentChar == '|') {
@@ -64,11 +72,26 @@ void Tokenizer::scan()
 				else if (std::isdigit(currentChar)) {
 
 				}
-				break;
+				
+				// advance the reader by the amount specified by the handler-method
+				if (!res.isInitial()) {
+					this->addToken(res.token);
+					for (int i = 0; i < res.advances; i++) {
+						this->advance();
+					}
+				}
+				else {
+					std::cerr << "After the current character was evaluated, the resulting Token stayed uninitialized." << std::endl;
+					std::cerr << "Line: " << this->readerCurrentLine << " Position: " << this->readerPosOnLine << std::endl;
+					exit(int(ExitCodes::tokenizer_error));
+				}
+				
+
 			}
 
+			
+
 		}
-		this->advance();
 	}
 	
 }
@@ -87,28 +110,9 @@ void Tokenizer::outputTokens()
 	std::string output;
 	std::cout << "TOKENS: " << std::endl;
 	for (const Token& t : this->tokens) {
-		switch (t.type) {
-			case TokenType::period:
-				output = ".";
-				break;
-			case TokenType::comment_star:
-				output = "*-Comment";
-				break;
-			case TokenType::comment_quote:
-				output = "\"-Comment";
-				break;
-			case TokenType::open_r_para:
-				output = "(";
-				break;
-			case TokenType::closed_r_para:
-				output = ")";
-				break;
-			default:
-				output = "UNKNOWN TOKEN";
-				break;
-		}
-		std::cout << output << std::endl;
+		std::cout << tokenToString(t) << std::endl;
 	}
+		
 }
 
 void Tokenizer::addToken(Token tok) 
@@ -142,25 +146,38 @@ void Tokenizer::advance()
 	}
 }
 
-void Tokenizer::scanBacktickLiteral() 
+HandleTokenResult Tokenizer::handleBacktickLiteral()
 {
 	// Docs: https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abenstring_templates.htm
 	// packed numbers are also scanned like that 
+	return HandleTokenResult();
 }
 
-void Tokenizer::scanStringTemplate()
+HandleTokenResult Tokenizer::handleStringTemplate()
 {
 	// Docs: https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abenstring_templates.htm
+	return HandleTokenResult();
 }
 
-void Tokenizer::scanTextFieldLiteral()
+HandleTokenResult Tokenizer::handleTextFieldLiteral()
 {
 	// Docs: https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abenstring_templates.htm
+	return HandleTokenResult();
 }
 
-void Tokenizer::scanNumericLiteral()
+HandleTokenResult Tokenizer::handleNumericLiteral()
 {
 	// Docs: https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abenstring_templates.htm
+	return HandleTokenResult();
 
+}
+
+HandleTokenResult Tokenizer::handleIdentifierOrKeyword()
+{
+	// we start at the first letter and we retrive that one
+
+	// then we advance as long as we hit a whitespace. we DONT ADVANCE afterwards since whitespaces 
+	// also need to be tokenized (reader is then looking at whitespace and it will be read next scan-loop iteration)
+	return HandleTokenResult();
 }
 

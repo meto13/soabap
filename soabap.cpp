@@ -6,6 +6,7 @@
 #include <filesystem>
 #include "FileTypes.h"
 #include "Tokenizer.h"
+#include "Common.h"
 
 int main(int argc, char* argv[]) {
     /*
@@ -19,7 +20,7 @@ int main(int argc, char* argv[]) {
     // leave when no file-argument is given
     if (argc < 2) {
         std::cout << "No file given. Exiting..." << std::endl;
-        exit(0);
+        exit(int(ExitCodes::no_error));
     }
 
     std::ifstream fileStream(argv[1]);
@@ -32,7 +33,7 @@ int main(int argc, char* argv[]) {
     // Exit early if the file does not exist and/or could not be opened
     if (!fileStream.is_open()) {
         std::cerr << "File " << executeableFile << " could not be opened. Does it exist?" << std::endl;
-        exit(1);
+        exit(int(ExitCodes::file_error));
     } else {
         std::string firstExt = executeableFile.stem().extension().string();
         std::string secondExt = executeableFile.extension().string();
@@ -44,7 +45,7 @@ int main(int argc, char* argv[]) {
         // Exit early if file extension is not supported
         catch (std::out_of_range ex) {
             std::cerr << "File with extension " << wholeExt << " is not supported" << std::endl;
-            exit(1);
+            exit(int(ExitCodes::file_error));
         }
     }
 

@@ -5,23 +5,7 @@
 #include <variant>
 #include "PrimitiveTypes.h"
 #include "TokenTypes.h"
-
-struct Token {
-	TokenType type;
-
-	int startLine;
-	int endLine;
-	int startPos;
-	int endPos;
-};
-
-struct ValueToken : public Token {
-	std::string value{ "NO VALUE" };
-};
-
-struct PrimitiveValueToken : public ValueToken {
-	PrimitiveType primitiveType;
-};
+#include "Tokens.h"
 
 class Tokenizer {
 public:
@@ -72,12 +56,14 @@ private:
 
 	// ToDo: Maybe put all of these three in one method? 
 
-	void scanBacktickLiteral();
+	HandleTokenResult handleBacktickLiteral();
 
-	void scanStringTemplate();
+	HandleTokenResult handleStringTemplate();
 
-	void scanTextFieldLiteral();
+	HandleTokenResult handleTextFieldLiteral();
 
-	void scanNumericLiteral();
+	HandleTokenResult handleNumericLiteral();
+
+	HandleTokenResult handleIdentifierOrKeyword();
 
 };

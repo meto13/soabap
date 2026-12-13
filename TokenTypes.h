@@ -1,4 +1,5 @@
 #pragma once
+#include "Tokenizer.h"
 
 enum class TokenType {
 	period, // .
@@ -57,5 +58,8 @@ enum class TokenType {
 	kADD,
 	kWRITE,
 
+	uninitialized_token, // used as a default value
 	eof // end of file
 };
+
+
