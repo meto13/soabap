@@ -10,7 +10,7 @@ enum class FileTypes {
     func_module,
     func_pool,
     interface,
-    generic_source // has no restrictions (such as how classes can only be written in .clas-files)
+    generic_source // has no restrictions (such as how classes can only be written in class-files)
 };
 
 // https://github.com/SAP/abap-file-formats/tree/main/file-formats
