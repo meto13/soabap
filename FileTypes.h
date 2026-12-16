@@ -9,8 +9,7 @@ enum class FileTypes {
     abap_class,
     func_module,
     func_pool,
-    interface,
-    generic_source // has no restrictions (such as how classes can only be written in .clas-files)
+    interface
 };
 
 // https://github.com/SAP/abap-file-formats/tree/main/file-formats
@@ -21,6 +20,5 @@ const std::map<std::string, FileTypes> extensionToType = {
     {".clas.abap", FileTypes::abap_class},
     {".intf.abap", FileTypes::interface},
     {".fugr.abap", FileTypes::func_pool},
-    {".func.abap", FileTypes::func_module},
-    {".gsrc.abap", FileTypes::generic_source}
+    {".func.abap", FileTypes::func_module}
 };
