@@ -6,6 +6,7 @@
 #include "PrimitiveTypes.h"
 #include "TokenTypes.h"
 #include "Tokens.h"
+#include <utility>
 
 class Tokenizer {
 public:
@@ -36,12 +37,18 @@ private:
 	/// <param name="tok">The token to add.</param>
 	void addToken(Token tok);
 
-	/// <summary>
-	/// 
-	/// </summary>
-	/// <returns>the character the reader would be looking at, if <see cref="advance"/> had
-	/// been called prior.</returns>
-	char peekNext();
+	/// <returns>
+	/// a pair, where: 
+	/// <list type="bullet">
+	///		<item> 
+	///			<description> first: returns the character that was read as if <c>advance()</c> was called prior </description> 
+	///		</item>
+	///		<item> 
+	///			<description> second: if <c>advance()</c> caused the reader to go to the next line </description> 
+	///		</item>
+	/// </list>
+	/// </returns>
+	std::pair<char, bool> peekNext();
 
 	/// <summary>
 	/// </summary>
@@ -53,6 +60,13 @@ private:
 	/// the line by one and reset postion on line.
 	/// </summary>
 	void advance();
+
+	/// <summary>
+	/// </summary>
+	/// <param name="next">The next character</param>
+	/// <returns>true, if the character directly to the right of the reader matches 'next'. 
+	/// Else (e.g. when a newline was encountered) false.</returns>
+	bool hasNext(char next);
 
 	// ToDo: Maybe put all of these three in one method? 
 

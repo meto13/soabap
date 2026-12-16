@@ -47,7 +47,7 @@ void Tokenizer::scan()
 				this->addToken(t);
 				this->advance();
 				continue;
-			}
+			} 
 			default: {
 
 				HandleTokenResult res{ MAKE_TOKEN(TokenType::uninitialized_token), 1};
@@ -72,7 +72,16 @@ void Tokenizer::scan()
 				else if (std::isdigit(currentChar)) {
 
 				}
+				else if (currentChar == '#' && (this->hasNext('#'))) {
+
+					Token t{ TokenType::double_hash_pragma,
+						this->readerCurrentLine, this->readerCurrentLine, this->lexemeStartPos, this->lexemeStartPos + 1 };
+					this->addToken(t);
+					this->advance();
+					this->advance();
+				}
 				
+
 				// advance the reader by the amount specified by the handler-method
 				if (!res.isInitial()) {
 					this->addToken(res.token);
@@ -120,6 +129,18 @@ void Tokenizer::addToken(Token tok)
 	this->tokens.push_back(tok);
 }
 
+std::pair<char, bool> Tokenizer::peekNext()
+{
+	char next = source[this->readerCurrentPos + 1];
+	bool newLine = false;
+	if (next == '\n') {
+		next = source[this->readerCurrentPos + 2];
+		newLine = true;
+	}
+
+	return { next, newLine };
+}
+
 char Tokenizer::peekCurrent()
 {
 	// For some reason this is necessary if source is a std::string_view.
@@ -144,6 +165,14 @@ void Tokenizer::advance()
 
 		this->readerCurrentLine++;
 	}
+}
+
+
+bool Tokenizer::hasNext(char next)
+{
+	std::pair<char, bool> res{ peekNext() };
+	if (res.second) return false;
+	else return res.first == next;
 }
 
 HandleTokenResult Tokenizer::handleBacktickLiteral()
