@@ -8,6 +8,29 @@
 #include "Tokens.h"
 #include <utility>
 
+class ReadHead {
+public:
+	ReadHead() : currentLine{ 1 }, currentIndexInSource{ 0 }, currentPosOnLine{ 1 } {};
+
+	ReadHead snapshot();
+
+	/// <param name="old">A ReadHead that, position-wise, must be smaller than this ReadHead.</param>
+	/// <returns>First: how many lines forward this is relative to old, 
+	/// Second: the distance between this position in the source and the old's position in the source</returns>
+	std::pair<int, int> traveledLineAndPos(ReadHead old);
+
+private:
+	int currentLine;
+	int currentIndexInSource;
+	int currentPosOnLine;
+
+	ReadHead(int line, int index, int posOnLine) 
+		: currentLine{ line }, currentIndexInSource{ index }, currentPosOnLine{ posOnLine } 
+	{
+	}
+
+};
+
 class Tokenizer {
 public:
 	void scan();
@@ -28,6 +51,8 @@ private:
 	int readerCurrentPos; // reader position (index of source)
 	int lexemeStartPos; // the position of the start of the current scanned lexeme
 	int readerPosOnLine; // readers position in relation to the current line
+
+	ReadHead readHead;
 
 	std::vector<Token> tokens;
 

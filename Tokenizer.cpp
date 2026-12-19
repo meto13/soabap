@@ -9,6 +9,7 @@ void Tokenizer::scan()
 {
 
 	char currentChar;
+	// i honestly dont know if checking for '\0' is fine and causes no problems 
 	while ((currentChar = this->peekCurrent()) != '\0') {
 
 		// Do nothing if we have a comment or newline
@@ -16,8 +17,9 @@ void Tokenizer::scan()
 			this->advance();
 			continue;
 		}
-
+	
 		switch (currentChar) {
+			// Cases: We have one character which can be mapped directly to a token
 			case '.': {
 				Token t{ MAKE_TOKEN(TokenType::period) };
 				this->addToken(t);
@@ -34,13 +36,13 @@ void Tokenizer::scan()
 				Token t{ MAKE_TOKEN(TokenType::closed_r_para) };
 				this->addToken(t);
 				this->advance();
-				continue;;
+				continue;
 			}
 			case '=': {
 				Token t{ MAKE_TOKEN(TokenType::equal_sign) };
 				this->addToken(t);
 				this->advance();
-				continue;;
+				continue;
 			}
 			case '*': {
 				Token t{ MAKE_TOKEN(TokenType::mMULTIPLICATION) };
@@ -49,9 +51,13 @@ void Tokenizer::scan()
 				continue;
 			} 
 			default: {
+				// Cases: We have a character which can not be directly mapped to one token.
+				// We need to get the Token itself and the amount of characters the reader
+				// has to skip after the token has been created
 
 				HandleTokenResult res{ MAKE_TOKEN(TokenType::uninitialized_token), 1};
 
+				// some language features are whitespace-sensitive so tokenize whitespace
 				if (std::isspace(currentChar)) {
 					Token t{ MAKE_TOKEN(TokenType::whitespace) };
 					res = { t, 1 };
@@ -73,12 +79,7 @@ void Tokenizer::scan()
 
 				}
 				else if (currentChar == '#' && (this->hasNext('#'))) {
-
-					Token t{ TokenType::double_hash_pragma,
-						this->readerCurrentLine, this->readerCurrentLine, this->lexemeStartPos, this->lexemeStartPos + 1 };
-					this->addToken(t);
-					this->advance();
-					this->advance();
+					
 				}
 				
 
@@ -91,6 +92,7 @@ void Tokenizer::scan()
 				}
 				else {
 					std::cerr << "After the current character was evaluated, the resulting Token stayed uninitialized." << std::endl;
+					std::cerr << "CHAR: " << this->peekCurrent() << std::endl;
 					std::cerr << "Line: " << this->readerCurrentLine << " Position: " << this->readerPosOnLine << std::endl;
 					exit(int(ExitCodes::tokenizer_error));
 				}
@@ -110,7 +112,8 @@ Tokenizer::Tokenizer(std::string& source)
 	readerCurrentLine{ 0 },
 	readerCurrentPos{ 0 }, 
 	lexemeStartPos{ 0 },
-	readerPosOnLine{ 0 }
+	readerPosOnLine{ 0 },
+	readHead{ ReadHead() }
 {
 }
 
@@ -209,4 +212,17 @@ HandleTokenResult Tokenizer::handleIdentifierOrKeyword()
 	// also need to be tokenized (reader is then looking at whitespace and it will be read next scan-loop iteration)
 	return HandleTokenResult();
 }
+
+ReadHead ReadHead::snapshot()
+{
+	return ReadHead(this->currentLine, this->currentIndexInSource, this->currentPosOnLine);
+}
+
+std::pair<int, int> ReadHead::traveledLineAndPos(ReadHead old)
+{
+	int travLines{this->currentLine - old.currentLine};
+	int travPos{this->currentIndexInSource - old.currentIndexInSource};
+	return { travLines, travPos };
+}
+
 
