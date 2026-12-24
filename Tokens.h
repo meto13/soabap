@@ -1,31 +1,19 @@
 #pragma once
 
-struct Token {
+#define KEYWORD(x) "Keyword("#x")"
+
+struct ValueToken {
 	TokenType type;
 
 	int startLine;
 	int endLine;
 	int startPos;
 	int endPos;
-};
 
-
-struct HandleTokenResult {
-	Token token{ TokenType::uninitialized_token,0,0,0,0 };
-	int advances = 0;
-
-	inline bool isInitial() { return token.type == TokenType::uninitialized_token || advances == 0; }
-};
-
-struct ValueToken : public Token {
 	std::string value{ "NO VALUE" };
 };
 
-struct PrimitiveValueToken : public ValueToken {
-	PrimitiveType primitiveType;
-};
-
-constexpr std::string tokenToString(const Token& t)
+constexpr std::string tokenToString(const ValueToken& t)
 {
 	switch (t.type) {
 	case TokenType::period:
@@ -40,6 +28,14 @@ constexpr std::string tokenToString(const Token& t)
 		return ")";
 	case TokenType::whitespace:
 		return "WHITESPACE";
+	case TokenType::identifier:
+		return "Identifier(" + t.value + ")";
+	case TokenType::kDATA:
+		return KEYWORD(DATA);
+	case TokenType::kTYPE:
+		return KEYWORD(TYPE);
+	case TokenType::kWRITE:
+		return KEYWORD(WRITE);
 	default:
 		return "UNKNOWN TOKEN";
 	}

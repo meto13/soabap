@@ -20,6 +20,8 @@ enum class TokenType {
 	whitespace,
 	double_hash_pragma, // ##
 
+	identifier,
+
 	// Math
 	mPLUS,
 	mMINUS,

@@ -10,7 +10,7 @@
 
 class ReadHead {
 public:
-	ReadHead() : currentLine{ 1 }, currentIndexInSource{ 0 }, currentPosOnLine{ 1 } {};
+	ReadHead() : line{ 1 }, indexInSource{ 0 }, indexOnLine{ 0 } {};
 
 	ReadHead snapshot();
 
@@ -19,13 +19,14 @@ public:
 	/// Second: the distance between this position in the source and the old's position in the source</returns>
 	std::pair<int, int> traveledLineAndPos(ReadHead old);
 
-private:
-	int currentLine;
-	int currentIndexInSource;
-	int currentPosOnLine;
+	int line;
+	int indexInSource;
+	int indexOnLine;
 
-	ReadHead(int line, int index, int posOnLine) 
-		: currentLine{ line }, currentIndexInSource{ index }, currentPosOnLine{ posOnLine } 
+private:
+
+	ReadHead(int line, int indexInSource, int indexOnLine) 
+		: line{ line }, indexInSource{ indexInSource }, indexOnLine{ indexOnLine }
 	{
 	}
 
@@ -47,20 +48,16 @@ private:
 		check the comment in the method 
 	*/
 	std::string& source; // the source
-	int readerCurrentLine; // readers line-position
-	int readerCurrentPos; // reader position (index of source)
-	int lexemeStartPos; // the position of the start of the current scanned lexeme
-	int readerPosOnLine; // readers position in relation to the current line
 
 	ReadHead readHead;
 
-	std::vector<Token> tokens;
+	std::vector<ValueToken> tokens;
 
 	/// <summary>
 	/// Adds a token to the array of tokens.
 	/// </summary>
 	/// <param name="tok">The token to add.</param>
-	void addToken(Token tok);
+	void addToken(ValueToken tok);
 
 	/// <returns>
 	/// a pair, where: 
@@ -95,14 +92,14 @@ private:
 
 	// ToDo: Maybe put all of these three in one method? 
 
-	HandleTokenResult handleBacktickLiteral();
+	ValueToken handleBacktickLiteral();
 
-	HandleTokenResult handleStringTemplate();
+	ValueToken handleStringTemplate();
+	
+	ValueToken handleTextFieldLiteral();
+	
+	ValueToken handleNumericLiteral();
 
-	HandleTokenResult handleTextFieldLiteral();
-
-	HandleTokenResult handleNumericLiteral();
-
-	HandleTokenResult handleIdentifierOrKeyword();
+	ValueToken handleIdentifierOrKeyword();
 
 };

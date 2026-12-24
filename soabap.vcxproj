@@ -176,6 +176,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="BiMap.cpp" />
+    <ClCompile Include="Helper.cpp" />
     <ClCompile Include="soabap.cpp" />
     <ClCompile Include="Tokenizer.cpp" />
     <ClCompile Include="VM.cpp" />
