@@ -3,15 +3,18 @@
 #include <string>
 #include <string_view>
 
+struct ReadHeadLocation;
+
 class ReadHead {
 public:
-	ReadHead() : line{ 1 }, indexInSource{ 0 }, indexOnLine{ 0 }, sourceView{ sourceView } {};
+	ReadHead() = delete;
+	ReadHead(std::string_view sourceView);
 
 	int line;
 	int indexInSource;
 	int indexOnLine;
 
-	ReadHead snapshot();
+	ReadHeadLocation snapshot();
 
 	/// <returns>the character this ReadHead is looking at.</returns>
 	char peekCurrent();
@@ -47,9 +50,20 @@ private:
 	{
 	}
 
+	const int startingLine{ 1 };
+	const int startingIndexSource{ 0 };
+	const int startingIndexLine{ 0 };
+
 	/// <summary>
 	/// The source
 	/// </summary>
 	std::string_view sourceView;
 
+};
+
+
+struct ReadHeadLocation {
+	int line;
+	int indexInSource;
+	int indexOnLine;
 };

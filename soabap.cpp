@@ -54,7 +54,7 @@ int main(int argc, char* argv[]) {
     buffer << fileStream.rdbuf();
     fileContents = buffer.str();
 
-    std::string_view sourceView;
+    std::string_view sourceView = fileContents;
     
     Tokenizer tokenizer(sourceView);
 

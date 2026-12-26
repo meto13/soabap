@@ -50,7 +50,14 @@ void ReadHead::jumpBeginningNextLine()
 	this->line++;
 }
 
-ReadHead ReadHead::snapshot()
+ReadHead::ReadHead(std::string_view sourceView) :
+	indexInSource{startingIndexSource}, 
+	indexOnLine{startingIndexLine},
+	line{startingLine},
+	sourceView{sourceView}
+{}
+
+ReadHeadLocation ReadHead::snapshot()
 {
-	return ReadHead(this->line, this->indexInSource, this->indexOnLine);
+	return ReadHeadLocation(this->line, this->indexInSource, this->indexOnLine);
 }

@@ -104,7 +104,7 @@ void Tokenizer::scan()
 
 Tokenizer::Tokenizer(std::string_view& source)
 	:source{ source },
-	readHead{ ReadHead() }
+	readHead{ ReadHead(source) }
 {
 }
 
@@ -176,7 +176,7 @@ ValueToken Tokenizer::handleIdentifierOrKeyword()
 	// we start at the first letter and we retrive that one
 	std::string kwOrIdent;
 	char current = readHead.peekCurrent();
-	ReadHead old = readHead.snapshot();
+	ReadHeadLocation old = readHead.snapshot();
 
 	bool containsMinus = false;
 	
