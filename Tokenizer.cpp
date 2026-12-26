@@ -11,44 +11,48 @@ void Tokenizer::scan()
 
 	char currentChar;
 	// i honestly dont know if checking for '\0' is fine and causes no problems 
-	while ((currentChar = this->peekCurrent()) != '\0') {
+	while ((currentChar = readHead.peekCurrent()) != '\0') {
+
+		if (readHead.peekCurrent() == '\n') {
+			readHead.jumpBeginningNextLine();
+		}
 
 		// Do nothing if we have a comment or newline
-		if ((this->readHead.indexOnLine == 0 && currentChar == '*') || currentChar == '"' || currentChar == '\n') {
-			this->advance();
+		if ((this->readHead.indexOnLine == 0 && currentChar == '*') || currentChar == '"') {
+			readHead.advanceOnLine();
 			continue;
 		}
-	
+
 		switch (currentChar) {
 			// Cases: We have one character which can be mapped directly to a token
 			case '.': {
 				ValueToken t{ MAKE_TOKEN(TokenType::period) };
 				this->addToken(t);
-				this->advance();
+				readHead.advanceOnLine();
 				continue;
 			}
 			case '(': {
 				ValueToken t{ MAKE_TOKEN(TokenType::open_r_para) };
 				this->addToken(t);
-				this->advance();
+				readHead.advanceOnLine();
 				continue;
 			}
 			case ')': {
 				ValueToken t{ MAKE_TOKEN(TokenType::closed_r_para) };
 				this->addToken(t);
-				this->advance();
+				readHead.advanceOnLine();
 				continue;
 			}
 			case '=': {
 				ValueToken t{ MAKE_TOKEN(TokenType::equal_sign) };
 				this->addToken(t);
-				this->advance();
+				readHead.advanceOnLine();
 				continue;
 			}
 			case '*': {
 				ValueToken t{ MAKE_TOKEN(TokenType::mMULTIPLICATION) };
 				this->addToken(t);
-				this->advance();
+				readHead.advanceOnLine();
 				continue;
 			} 
 			default: {
@@ -60,7 +64,7 @@ void Tokenizer::scan()
 				if (std::isspace(currentChar)) {
 					ValueToken t{ MAKE_TOKEN(TokenType::whitespace) };
 					this->addToken(t);
-					this->advance();
+					readHead.advanceOnLine();
 				}
 				// might be an identifier or keyword
 				else if (isalpha(currentChar)) {
@@ -68,23 +72,23 @@ void Tokenizer::scan()
 				}
 				// might be a string literal
 				else if (currentChar == '\'') {
-					this->advance();
+					readHead.advanceOnLine();
 				}
 				// might be a template string
 				else if (currentChar == '|') {
-					this->advance();
+					readHead.advanceOnLine();
 				}
 				// might be a number literal
 				else if (std::isdigit(currentChar)) {
-					this->advance();
+					readHead.advanceOnLine();
 				}
 				else if (currentChar == '#' && (this->hasNext('#'))) {
-					this->advance();
-					this->advance();
+					readHead.advanceOnLine();
+					readHead.advanceOnLine();
 				}
 				else {
 					std::cerr << "After the current character was evaluated, the resulting Token stayed uninitialized." << std::endl;
-					std::cerr << "CHAR: " << this->peekCurrent() << std::endl;
+					std::cerr << "CHAR: " << readHead.peekCurrent() << std::endl;
 					std::cerr << "Line: " << this->readHead.line << " Position: " << this->readHead.indexOnLine << std::endl;
 					exit(int(ExitCodes::tokenizer_error));
 				}
@@ -131,32 +135,6 @@ std::pair<char, bool> Tokenizer::peekNext()
 	return { next, newLine };
 }
 
-char Tokenizer::peekCurrent()
-{
-	// For some reason this is necessary if source is a std::string_view.
-	// Should it not be possible to access the last index of a string_view? why would it break??
-	if (this->readHead.indexInSource >= this->source.length()) {
-		return '\0';
-	}
-	char c = this->source[this->readHead.indexInSource];
-	return c;
-}
-
-void Tokenizer::advance()
-{
-	this->readHead.indexInSource++;
-	this->readHead.indexOnLine++;
-
-	// If character after increase is new-line, then increase line and reset currentOnLine
-	if (this->peekCurrent() == '\n')
-	{
-		this->readHead.indexInSource++;
-		this->readHead.indexOnLine = 0;
-
-		this->readHead.line++;
-	}
-}
-
 
 bool Tokenizer::hasNext(char next)
 {
@@ -197,7 +175,7 @@ ValueToken Tokenizer::handleIdentifierOrKeyword()
 {
 	// we start at the first letter and we retrive that one
 	std::string kwOrIdent;
-	char current = peekCurrent();
+	char current = readHead.peekCurrent();
 	ReadHead old = readHead.snapshot();
 
 	bool containsMinus = false;
@@ -219,7 +197,7 @@ ValueToken Tokenizer::handleIdentifierOrKeyword()
 
 	// bro what did i do i need to fix this after sleep
 	while (std::isalnum(current) || current == '-' || current == '/' || current == '_' || current == '<' || current == '>') {
-		current = peekCurrent();
+		current = readHead.peekCurrent();
 		if (std::isspace(current) || current == '.') {
 			break;
 		}
@@ -229,7 +207,7 @@ ValueToken Tokenizer::handleIdentifierOrKeyword()
 			
 
 		kwOrIdent += current;
-		this->advance();
+		readHead.advanceOnLine();
 	}
 
 	// Check whether the full text matches a keyword or not 

@@ -52,17 +52,6 @@ private:
 
 	/// <summary>
 	/// </summary>
-	/// <returns>the character the reader is currently looking at.</returns>
-	char peekCurrent();
-
-	/// <summary>
-	/// Advance the readers position by one character. If the next character is a new line, increase 
-	/// the line by one and reset postion on line.
-	/// </summary>
-	void advance();
-
-	/// <summary>
-	/// </summary>
 	/// <param name="next">The next character</param>
 	/// <returns>true, if the character directly to the right of the reader matches 'next'. 
 	/// Else (e.g. when a newline was encountered) false.</returns>

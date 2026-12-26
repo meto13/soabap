@@ -8,6 +8,19 @@ char ReadHead::peekCurrent()
 	return sourceView[indexInSource];
 }
 
+char ReadHead::peekNextOnLine() 
+{
+	if (peekCurrent() == '\n') {
+		return '\n';
+	}
+	return this->sourceView[this->indexInSource + 1];
+}
+
+bool ReadHead::hasNextOnLine(char c)
+{
+	return peekNextOnLine() == c;
+}
+
 bool ReadHead::advanceOnLine()
 {
 	if (peekCurrent() == '\n') {

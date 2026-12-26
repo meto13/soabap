@@ -7,14 +7,22 @@ class ReadHead {
 public:
 	ReadHead() : line{ 1 }, indexInSource{ 0 }, indexOnLine{ 0 }, sourceView{ sourceView } {};
 
-	ReadHead snapshot();
-
 	int line;
 	int indexInSource;
 	int indexOnLine;
 
+	ReadHead snapshot();
+
 	/// <returns>the character this ReadHead is looking at.</returns>
 	char peekCurrent();
+
+	/// <returns>the character this ReadHead would be looking at if advanceOnLine would be called. 
+	/// If the end of the current line has already been reached prior to this call, '\n' is returned.</returns>
+	char peekNextOnLine();
+	
+	/// <param name="c">The character to check</param>
+	/// <returns>true, if the next character on this line is equal to c. Otherwise false.</returns>
+	bool hasNextOnLine(char c);
 
 	/// <summary>
 	/// Advances this ReadHead by one character. If the ReadHead is currently pointing at a new-line, nothing happens.
@@ -39,6 +47,9 @@ private:
 	{
 	}
 
+	/// <summary>
+	/// The source
+	/// </summary>
 	std::string_view sourceView;
 
 };
