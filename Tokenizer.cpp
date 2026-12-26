@@ -98,7 +98,7 @@ void Tokenizer::scan()
 	
 }
 
-Tokenizer::Tokenizer(std::string& source)
+Tokenizer::Tokenizer(std::string_view& source)
 	:source{ source },
 	readHead{ ReadHead() }
 {
@@ -135,9 +135,9 @@ char Tokenizer::peekCurrent()
 {
 	// For some reason this is necessary if source is a std::string_view.
 	// Should it not be possible to access the last index of a string_view? why would it break??
-	//	if (this->readerCurrentPos >= this->source.length()) {
-	//		return '\0';
-	//	}
+	if (this->readHead.indexInSource >= this->source.length()) {
+		return '\0';
+	}
 	char c = this->source[this->readHead.indexInSource];
 	return c;
 }
@@ -254,18 +254,6 @@ ValueToken Tokenizer::handleIdentifierOrKeyword()
 		return vt;
 	}
 
-}
-
-ReadHead ReadHead::snapshot()
-{
-	return ReadHead(this->line, this->indexInSource, this->indexOnLine);
-}
-
-std::pair<int, int> ReadHead::traveledLineAndPos(ReadHead old)
-{
-	int travLines{this->line - old.line};
-	int travPos{this->indexInSource - old.indexInSource};
-	return { travLines, travPos };
 }
 
 

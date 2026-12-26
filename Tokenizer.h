@@ -6,38 +6,16 @@
 #include "PrimitiveTypes.h"
 #include "TokenTypes.h"
 #include "Tokens.h"
+#include "ReadHead.h"
+#include <string_view>
 #include <utility>
-
-class ReadHead {
-public:
-	ReadHead() : line{ 1 }, indexInSource{ 0 }, indexOnLine{ 0 } {};
-
-	ReadHead snapshot();
-
-	/// <param name="old">A ReadHead that, position-wise, must be smaller than this ReadHead.</param>
-	/// <returns>First: how many lines forward this is relative to old, 
-	/// Second: the distance between this position in the source and the old's position in the source</returns>
-	std::pair<int, int> traveledLineAndPos(ReadHead old);
-
-	int line;
-	int indexInSource;
-	int indexOnLine;
-
-private:
-
-	ReadHead(int line, int indexInSource, int indexOnLine) 
-		: line{ line }, indexInSource{ indexInSource }, indexOnLine{ indexOnLine }
-	{
-	}
-
-};
 
 class Tokenizer {
 public:
 	void scan();
 
 	Tokenizer() = delete;
-	Tokenizer(std::string& source);
+	Tokenizer(std::string_view& source);
 
 	void outputTokens();
 
@@ -47,7 +25,7 @@ private:
 		then peekCurrent breaks. 
 		check the comment in the method 
 	*/
-	std::string& source; // the source
+	std::string_view& source; // the source
 
 	ReadHead readHead;
 

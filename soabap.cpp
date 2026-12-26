@@ -53,8 +53,10 @@ int main(int argc, char* argv[]) {
     std::stringstream buffer;
     buffer << fileStream.rdbuf();
     fileContents = buffer.str();
+
+    std::string_view sourceView;
     
-    Tokenizer tokenizer(fileContents);
+    Tokenizer tokenizer(sourceView);
 
     tokenizer.scan();
     tokenizer.outputTokens(); // scheint nur die erste zeile zu macjhen aber ka ich muss jz pennen

@@ -177,6 +177,7 @@
   <ItemGroup>
     <ClCompile Include="BiMap.cpp" />
     <ClCompile Include="Helper.cpp" />
+    <ClCompile Include="ReadHead.cpp" />
     <ClCompile Include="soabap.cpp" />
     <ClCompile Include="Tokenizer.cpp" />
     <ClCompile Include="VM.cpp" />
@@ -186,7 +187,9 @@
     <ClInclude Include="Common.h" />
     <ClInclude Include="FileTypes.h" />
     <ClInclude Include="Helper.h" />
+    <ClInclude Include="Logger.h" />
     <ClInclude Include="PrimitiveTypes.h" />
+    <ClInclude Include="ReadHead.h" />
     <ClInclude Include="Tokenizer.h" />
     <ClInclude Include="Tokens.h" />
     <ClInclude Include="TokenTypes.h" />
