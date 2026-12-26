@@ -7,13 +7,14 @@ enum class TokenType {
 	closed_r_para, // ) 
 	obj_access, // ->
 	class_access, // =>
-	string_literal, // '
+	string_literal, // `
+	fixed_length_char_literal, // '
 	equal_sign, // =
 	unequal_sign, // <>
 	exl_sign, // !
 	comment_star, // *
 	comment_quote, // "
-	string_literal_bar, // |
+	template_string_literal, // |
 	open_c_para, // {
 	closed_c_para, // }
 	member_access, // -

@@ -4,6 +4,7 @@
 #include "Helper.h"
 #include "Common.h"
 #include "Keywords.h"
+#include <cassert>
 #define MAKE_TOKEN(x) x, this->readHead.line, this->readHead.line, this->readHead.indexInSource, this->readHead.indexInSource 
 
 void Tokenizer::scan() 
@@ -56,6 +57,14 @@ void Tokenizer::scan()
 				readHead.advanceOnLine();
 				continue;
 			} 
+			case '\'': {
+				this->addToken(handleTextFieldAndStringLiteral('\''));
+				continue;
+			}
+			case '`': {
+				this->addToken(handleTextFieldAndStringLiteral('`'));
+				continue;
+			}
 			default: {
 				// here are all multi-character tokens, literals and the space
 
@@ -69,17 +78,15 @@ void Tokenizer::scan()
 				else if (isalpha(currentChar)) {
 					this->addToken(handleIdentifierOrKeyword());
 				}
-				// might be a string literal
-				else if (currentChar == '\'') {
-					readHead.advanceOnLine();
-				}
 				// might be a template string
 				else if (currentChar == '|') {
-					readHead.advanceOnLine();
+					std::cerr << "Unsupported token" << std::endl;
+					std::abort();
 				}
 				// might be a number literal
 				else if (std::isdigit(currentChar)) {
-					readHead.advanceOnLine();
+					std::cerr << "Unsupported token" << std::endl;
+					std::abort();
 				}
 				// just skip pragmas for now
 				else if (currentChar == '#' && (this->readHead.hasNextOnLine('#'))) {
@@ -124,26 +131,66 @@ void Tokenizer::addToken(ValueToken tok)
 	this->tokens.push_back(tok);
 }
 
-
-ValueToken Tokenizer::handleBacktickLiteral()
+ValueToken Tokenizer::handleTextFieldAndStringLiteral(char delim)
 {
-	// Docs: https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abenstring_templates.htm
-	// packed numbers are also scanned like that 
-	// can be concatenated with &&
-	return ValueToken();
+	/*
+	* String-litral uses ` and produces a variable of type STRING.
+	* TextField-literal uses ' and produces a variable of type C with a fixed length, capped at 255
+	* Both can escape their respective delimiter by writing the delimiter twice.
+	*	E.g.: 'This i''s escaped' (This i's escaped)
+	* Both do not support multi-line-strings
+	*/
+
+	TokenType tt{ TokenType::uninitialized_token };
+
+	if (delim == '\'') {
+		tt = TokenType::fixed_length_char_literal;
+	}
+	else if (delim == '`') {
+		tt = TokenType::string_literal;
+	}
+	
+	assert(tt != TokenType::uninitialized_token && "delimiter must be either ' or `. Cannot proceed. Exiting...");
+
+	ReadHeadLocation old = readHead.snapshot();
+	std::string contents;
+	readHead.advanceOnLine(); // go one further of delimiter and onto first actual character
+	char currentChar;
+	bool properlyClosed = false;
+
+	while ((currentChar = readHead.peekCurrent()) != '\n') {
+		
+		if (currentChar == delim) {
+			if (readHead.hasNextOnLine(delim)) {
+				// the delimiter was escaped
+				contents += delim;
+				readHead.advanceOnLine(); // advance to escaped delimiter
+				readHead.advanceOnLine(); // go one further to next character
+			}
+			else {
+				// there is no escaped delimiter so this must be the end
+				readHead.advanceOnLine(); // go one further of end-delimiter
+				properlyClosed = true;
+
+				// break because we are finished
+				break;
+			}
+		}
+		else {
+			contents += currentChar;
+			readHead.advanceOnLine();
+		}
+	}
+
+	assert(properlyClosed && "String-literal or TextField-literal was not properly closed.");
+	return ValueToken{ tt, old.line, readHead.line, old.indexOnLine, readHead.indexOnLine, contents };
 }
+
 
 ValueToken Tokenizer::handleStringTemplate()
 {
 	// Docs: https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abenstring_templates.htm
 	// '|' are multiline
-	return ValueToken();
-}
-
-ValueToken Tokenizer::handleTextFieldLiteral()
-{
-	// Docs: https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abenstring_templates.htm
-	// can be concatenated with &&
 	return ValueToken();
 }
 

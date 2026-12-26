@@ -39,11 +39,9 @@ private:
 
 	// ToDo: Maybe put all of these three in one method? 
 
-	ValueToken handleBacktickLiteral();
+	ValueToken handleTextFieldAndStringLiteral(char delim);
 
 	ValueToken handleStringTemplate();
-	
-	ValueToken handleTextFieldLiteral();
 	
 	ValueToken handleNumericLiteral();
 

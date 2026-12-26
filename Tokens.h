@@ -29,9 +29,13 @@ constexpr std::string tokenToString(const ValueToken& t)
 	case TokenType::whitespace:
 		return "WHITESPACE";
 	case TokenType::identifier:
-		return "Identifier(" + t.value + ")";
+		return "IDENTIFIER(" + t.value + ")";
 	case TokenType::kDATA:
 		return KEYWORD(DATA);
+	case TokenType::string_literal:
+		return "STRING_LITERAL(" + t.value + ")";
+	case TokenType::fixed_length_char_literal:
+		return "FIXED_LENGTH_CHAR_LITERAL(" + t.value + ")";
 	case TokenType::kTYPE:
 		return KEYWORD(TYPE);
 	case TokenType::kWRITE:
