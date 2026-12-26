@@ -43,7 +43,7 @@ void ReadHead::jumpBeginningNextLine()
 	// if this isnt called when looking at a new-line, then advance to the end of the line
 	// before advancing the line to make sure indexInSource is properly set
 	if (peekCurrent() != '\n') {
-		advanceOnLine();
+		advanceToEndOfLine();
 	}
 	this->indexInSource++;
 	this->indexOnLine = 0;
@@ -51,9 +51,9 @@ void ReadHead::jumpBeginningNextLine()
 }
 
 ReadHead::ReadHead(std::string_view sourceView) :
+	line{startingLine},
 	indexInSource{startingIndexSource}, 
 	indexOnLine{startingIndexLine},
-	line{startingLine},
 	sourceView{sourceView}
 {}
 

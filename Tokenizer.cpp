@@ -15,11 +15,12 @@ void Tokenizer::scan()
 
 		if (readHead.peekCurrent() == '\n') {
 			readHead.jumpBeginningNextLine();
+			continue;
 		}
 
-		// Do nothing if we have a comment or newline
-		if ((this->readHead.indexOnLine == 0 && currentChar == '*') || currentChar == '"') {
-			readHead.advanceOnLine();
+		// Do nothing if we have a comment 
+		else if ((this->readHead.indexOnLine == 0 && currentChar == '*') || currentChar == '"') {
+			readHead.jumpBeginningNextLine();
 			continue;
 		}
 

@@ -50,9 +50,9 @@ private:
 	{
 	}
 
-	const int startingLine{ 1 };
-	const int startingIndexSource{ 0 };
-	const int startingIndexLine{ 0 };
+	static constexpr int startingLine{ 1 };
+	static constexpr int startingIndexSource{ 0 };
+	static constexpr int startingIndexLine{ 0 };
 
 	/// <summary>
 	/// The source
