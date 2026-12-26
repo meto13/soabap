@@ -25,7 +25,7 @@ void Tokenizer::scan()
 		}
 
 		switch (currentChar) {
-			// Cases: We have one character which can be mapped directly to a token
+			// here are basically all characters that can be directly mapped to a token
 			case '.': {
 				ValueToken t{ MAKE_TOKEN(TokenType::period) };
 				this->addToken(t);
@@ -57,9 +57,7 @@ void Tokenizer::scan()
 				continue;
 			} 
 			default: {
-				// Cases: We have a character which can not be directly mapped to one token.
-				// We need to get the Token itself and the amount of characters the reader
-				// has to skip after the token has been created
+				// here are all multi-character tokens, literals and the space
 
 				// some language features are whitespace-sensitive so tokenize whitespace
 				if (std::isspace(currentChar)) {
@@ -83,11 +81,13 @@ void Tokenizer::scan()
 				else if (std::isdigit(currentChar)) {
 					readHead.advanceOnLine();
 				}
-				else if (currentChar == '#' && (this->hasNext('#'))) {
+				// just skip pragmas for now
+				else if (currentChar == '#' && (this->readHead.hasNextOnLine('#'))) {
 					readHead.advanceOnLine();
 					readHead.advanceOnLine();
 				}
 				else {
+					// maybe use logging later?
 					std::cerr << "After the current character was evaluated, the resulting Token stayed uninitialized." << std::endl;
 					std::cerr << "CHAR: " << readHead.peekCurrent() << std::endl;
 					std::cerr << "Line: " << this->readHead.line << " Position: " << this->readHead.indexOnLine << std::endl;
@@ -124,25 +124,6 @@ void Tokenizer::addToken(ValueToken tok)
 	this->tokens.push_back(tok);
 }
 
-std::pair<char, bool> Tokenizer::peekNext()
-{
-	char next = source[this->readHead.indexInSource + 1];
-	bool newLine = false;
-	if (next == '\n') {
-		next = source[this->readHead.indexInSource + 2];
-		newLine = true;
-	}
-
-	return { next, newLine };
-}
-
-
-bool Tokenizer::hasNext(char next)
-{
-	std::pair<char, bool> res{ peekNext() };
-	if (res.second) return false;
-	else return res.first == next;
-}
 
 ValueToken Tokenizer::handleBacktickLiteral()
 {
