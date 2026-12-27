@@ -5,6 +5,6 @@ As of right now (27th December 2026) only the Tokenizer is somewhat up-and-runni
 ## Planned Functionality
 Like mentioned above, my goal is the create something that people can mess with if they're interested. Thus the interpreter will only support the most common/important features of the language. So thinks like the `MESSAGE`-Keyword will probably never be supported since it also requires support for MessageClasses and is probably not interesting for someone just messing about.
 ## The Resources I'm Using 
-Many of the concepts used i have first read in the great book "(Crafting Interpreters)[https://craftinginterpreters.com/]" by Robert Nystrom. For the C++ part, I am basically only reading the material at (LearnCpp.com)[https://www.learncpp.com/].
+Many of the concepts used i have first read in the great book "[Crafting Interpreters](https://craftinginterpreters.com/)" by Robert Nystrom. For the C++ part, I am basically only reading the material at [LearnCpp.com](https://www.learncpp.com/).
 
  
