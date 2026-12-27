@@ -20,6 +20,7 @@ enum class TokenType {
 	member_access, // -
 	whitespace,
 	double_hash_pragma, // ##
+	numeric_literal,
 
 	identifier,
 
@@ -28,11 +29,6 @@ enum class TokenType {
 	mMINUS,
 	mMULTIPLICATION,
 	mDIVISION,
-
-	// Types (prefix letter "t")
-	tPrimNumeric,
-	tPrimChar,
-	tPrimHexa,
 
 	// Control-flow (start with letter "c")
 	cIF, cENDIF, cELSEIF,
@@ -49,6 +45,7 @@ enum class TokenType {
 	// Right now (7th December 2026) the focus is on keywords that are actually used in modern ABAP.
 	// So stuff like "MOVE" is not at the top of the priority list
 	// im just random stuff that comes into my head
+	// The textual representation are in Keywords.h
 	kDATA, 
 	kFIELD_SYMBOL, 
 	kCONSTANT, 

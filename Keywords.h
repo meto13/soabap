@@ -3,7 +3,7 @@
 #include "TokenTypes.h"
 
 // https://help.sap.com/doc/abapdocu_751_index_htm/7.51/en-us/abenabap_words.htm
-BiMap<std::string, TokenType> keywordsAndTokenType = { 
+inline BiMap<std::string, TokenType> keywordsAndTokenType = { 
 	{"DATA", TokenType::kDATA},
 	{"CONSTANT", TokenType::kCONSTANT},
 	{"WRITE", TokenType::kWRITE},

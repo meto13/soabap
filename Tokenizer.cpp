@@ -65,6 +65,16 @@ void Tokenizer::scan()
 				this->addToken(handleTextFieldAndStringLiteral('`'));
 				continue;
 			}
+			case '-': {
+				ValueToken t{ MAKE_TOKEN(TokenType::mMINUS) };
+				this->addToken(t);
+				continue;
+			}
+			case '+': {
+				ValueToken t{ MAKE_TOKEN(TokenType::mPLUS) };
+				this->addToken(t);
+				continue;
+			}
 			default: {
 				// here are all multi-character tokens, literals and the space
 
@@ -85,8 +95,7 @@ void Tokenizer::scan()
 				}
 				// might be a number literal
 				else if (std::isdigit(currentChar)) {
-					std::cerr << "Unsupported token" << std::endl;
-					std::abort();
+					this->addToken(handleNumericLiteral());
 				}
 				// just skip pragmas for now
 				else if (currentChar == '#' && (this->readHead.hasNextOnLine('#'))) {
@@ -197,7 +206,23 @@ ValueToken Tokenizer::handleStringTemplate()
 ValueToken Tokenizer::handleNumericLiteral()
 {
 	// Docs: https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abenstring_templates.htm
-	return ValueToken();
+	// The sign is ignored. If there was a sign (either + or -), then that will be 
+	// processed in the analyzer.
+	// Allowed characters are numbers only (decimal points are not handled here since floats 
+	// are actually initialized like a TextField (e.g.: lv_f = '123.567'))
+	// Mulit-line initialization is also not supported
+
+	std::string contents;
+	char currentChar;
+	ReadHeadLocation old = readHead.snapshot();
+
+	// add all digits to contents and halt when encountering a different character (e.g. a period)
+	while (std::isdigit(currentChar = readHead.peekCurrent())) {
+		contents += currentChar;
+		readHead.advanceOnLine();
+	}
+
+	return {TokenType::numeric_literal, old.line, readHead.line, old.indexOnLine, readHead.indexOnLine, contents };
 }
 
 ValueToken Tokenizer::handleIdentifierOrKeyword()
@@ -224,7 +249,8 @@ ValueToken Tokenizer::handleIdentifierOrKeyword()
 	// keywords can contain:
 	//	A-Z, '-' (e.g. MOVE-CORRESPONDING)
 
-	// bro what did i do i need to fix this after sleep
+	// TODO: This needs to be simplified at some point because it is not easy to tell where e.g. the 
+	// readHead ends up after 
 	while (std::isalnum(current) || current == '-' || current == '/' || current == '_' || current == '<' || current == '>') {
 		current = readHead.peekCurrent();
 		if (std::isspace(current) || current == '.') {
@@ -251,6 +277,8 @@ ValueToken Tokenizer::handleIdentifierOrKeyword()
 		// indentifiers are not allowed to contain a minus
 		if (containsMinus) {
 			// this needs to be handled properly at some point
+			// i think its better if this still gets tokenized so that the error can get
+			// produced in the analyzer (2026.12.27). i think thats better for future IDE support
 			std::cerr << "Invalid indetifier name: '" << kwOrIdent << "'. Exiting..." << std::endl;
 			exit((int)ExitCodes::tokenizer_error);
 		}

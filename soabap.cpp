@@ -64,5 +64,5 @@ int main(int argc, char* argv[]) {
     Tokenizer tokenizer(sourceView);
 
     tokenizer.scan();
-    tokenizer.outputTokens(); // scheint nur die erste zeile zu macjhen aber ka ich muss jz pennen
+    tokenizer.outputTokens(); 
 }
