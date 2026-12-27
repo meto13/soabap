@@ -1,7 +1,6 @@
 #pragma once
 #include "Keywords.h"
 
-#define KEYWORD(x) "Keyword("#x")"
 #define KW(x) "k" + keywordsAndTokenType.getRightKey(x).value()
 
 struct ValueToken {
@@ -17,7 +16,6 @@ struct ValueToken {
 
 constexpr std::string tokenToString(const ValueToken& t)
 {
-	// why dont i use the keywordsAndTokenType-BiMap in Keywords.h for the keywords?
 	switch (t.type) {
 	case TokenType::period:
 		return ".";
