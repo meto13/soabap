@@ -7,6 +7,7 @@
 #include "FileTypes.h"
 #include "Tokenizer.h"
 #include "Common.h"
+#include "Logger.h"
 
 int main(int argc, char* argv[]) {
     /*
@@ -53,6 +54,10 @@ int main(int argc, char* argv[]) {
     std::stringstream buffer;
     buffer << fileStream.rdbuf();
     fileContents = buffer.str();
+
+    LoggerSOABAP log;
+    log.addMessage({LogEntryType::INFORMATION, "THIS IS A TEST MESSAGE", Stage::TOKENIZER, __FILE__, __LINE__});
+    log.printAll();
 
     std::string_view sourceView = fileContents;
     
