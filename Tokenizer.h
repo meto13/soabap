@@ -20,11 +20,7 @@ public:
 	void outputTokens();
 
 private:
-	/* 
-		if source is changed to a std::string_view, 
-		then peekCurrent breaks. 
-		check the comment in the method 
-	*/
+	
 	std::string_view& source; // the source
 
 	ReadHead readHead;
@@ -36,8 +32,6 @@ private:
 	/// </summary>
 	/// <param name="tok">The token to add.</param>
 	void addToken(ValueToken tok);
-
-	// ToDo: Maybe put all of these three in one method? 
 
 	ValueToken handleTextFieldAndStringLiteral(char delim);
 
